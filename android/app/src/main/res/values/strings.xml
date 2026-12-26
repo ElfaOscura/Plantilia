@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Plantilia</string>
+    <string name="title_activity_main">Plantilia</string>
+    <string name="package_name">app.plantilia</string>
+    <string name="custom_url_scheme">app.plantilia</string>
+</resources>
