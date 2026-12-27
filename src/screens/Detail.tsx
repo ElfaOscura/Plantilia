@@ -4,6 +4,7 @@ import { Camera, Check, ChevronLeft, Flower2, Images, MapPin, Search } from 'luc
 import { Home, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { cropSquare } from '../components/Cropper';
+import AiSuggest from '../components/AiSuggest';
 import LeafletMap from '../components/LeafletMap';
 import PhotoImg from '../components/PhotoImg';
 import { remove } from '../lib/fs';
@@ -156,6 +157,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
         <section>
           {field('Nombre común', 'commonName', 'Ej. Hortensia')}
           {field('Nombre científico (opcional)', 'scientificName', 'Ej. Hydrangea macrophylla')}
+          <AiSuggest key={id} plant={plant} />
           <label>
             Notas (opcional)
             <textarea rows={3} value={plant.notes} onChange={(e) => set({ notes: e.target.value })} />

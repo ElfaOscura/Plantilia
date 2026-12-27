@@ -9,6 +9,10 @@ Inicio (tomar foto) · Álbum · Mapa (centrado en tu país) · Luna · Almacena
 Las fases lunares y el país se calculan sin conexión. La influencia lunar en las plantas
 es saber popular, sin respaldo científico.
 
+## IA para nombres científicos (opcional)
+
+Ver `bridge/GUIA.md`.
+
 ## Obtener el APK sin instalar nada (GitHub)
 
 1. Crea un repositorio en github.com (puede ser privado).

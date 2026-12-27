@@ -3,7 +3,7 @@ export const OWNER = '[Nombre del responsable]';
 export const CONTACT = '[correo de contacto]';
 
 /** Si cambias los términos, sube la versión para que se vuelvan a aceptar. */
-export const TERMS_VERSION = '1';
+export const TERMS_VERSION = '2';
 export const TERMS_DATE = '26 de diciembre de 2026';
 const KEY = 'plantilia.terms';
 
@@ -50,9 +50,10 @@ export const SECTIONS: { title: string; text?: string; items?: string[] }[] = [
   {
     title: '5. Privacidad',
     items: [
-      'Tus fichas y fotos se guardan en tu teléfono. Plantilia no tiene cuentas ni servidores propios, ni publicidad o rastreadores.',
+      'Tus fichas y fotos se guardan en tu teléfono. Plantilia no tiene cuentas propias, ni publicidad o rastreadores.',
       'La cámara y la ubicación se usan para crear tus fichas y centrar el mapa. Puedes negar o retirar los permisos en los ajustes del teléfono.',
       'El fondo del mapa se descarga de OpenStreetMap, que recibe tu dirección IP y la zona que consultas.',
+      'Si configuras la IA y tocas "Sugerir con IA", la foto de la planta se envía a través de tu puente a Pl@ntNet. No se envía la ubicación.',
       'Google Lens, las apps de nube y el menú Compartir reciben lo que tú decidas enviar y aplican sus propias políticas.',
       'Las copias de seguridad de tu sistema (Google o iCloud) pueden incluir datos de la app.',
       'Antes de guardar cada foto se buscan rostros dentro del teléfono; si hay uno, no se guarda. No se identifica a nadie ni se envía la imagen. El filtro puede fallar: las reglas de uso siguen aplicando.',

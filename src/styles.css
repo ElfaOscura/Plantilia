@@ -179,3 +179,7 @@ dd { font-weight: 700; overflow-wrap: anywhere; }
 .sharecard img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
 .sharecard small { color: #cfe8d6; }
 .sharecard .btn:not(.primary) { color: var(--ink); }
+.ai { display: grid; gap: 8px; }
+.suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 2px solid var(--gold-line); border-radius: 14px; text-align: left; }
+.suggestion em { display: block; font-weight: 700; color: var(--gold); }
+.bridge { text-align: left; }
