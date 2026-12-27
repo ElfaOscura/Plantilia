@@ -1,10 +1,10 @@
 import { ChevronLeft, MapPin, Pencil, Share2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import CategoryIcon from '../components/CategoryIcon';
 import LeafletMap from '../components/LeafletMap';
 import PhotoImg from '../components/PhotoImg';
-import { sharePlant } from '../lib/sharePlant';
-import { notify, useStore } from '../lib/store';
+import ShareCard from '../components/ShareCard';
+import { useStore } from '../lib/store';
 import { CATEGORIES, Slot, SLOTS } from '../types';
 import { plantName } from './Album';
 
@@ -12,6 +12,8 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
   const plant = useStore().plants.find((p) => p.id === id);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [zoom, setZoom] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const closeShare = useCallback(() => setSharing(false), []);
 
   useEffect(() => {
     const back = (e: Event) => {
@@ -45,10 +47,7 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
         <span className="spacer" />
         <button
           className="btn share"
-          onClick={async () => {
-            const message = await sharePlant(plant, current && plant.photos[current.id]!.path);
-            if (message) notify(message);
-          }}
+          onClick={() => setSharing(true)}
         >
           <Share2 size={20} /> Compartir
         </button>
@@ -108,6 +107,8 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
           </section>
         )}
       </main>
+
+      {sharing && <ShareCard plant={plant} photo={current && plant.photos[current.id]!.path} onClose={closeShare} />}
 
       {zoom && current && (
         <div className="viewer" onClick={() => setZoom(false)}>

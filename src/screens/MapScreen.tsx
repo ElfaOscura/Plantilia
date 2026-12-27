@@ -33,7 +33,7 @@ export default function MapScreen({ onOpen }: { onOpen: (id: string) => void }) 
       setStatus('');
     } catch (e: any) {
       setView('pins');
-      setStatus(e?.message?.startsWith('No se reconoció') || e?.message?.includes('Permiso') ? e.message : 'No se pudo obtener tu ubicación.');
+      setStatus(e?.message ?? 'No se pudo obtener tu ubicación.');
     }
   }, []);
   useEffect(() => void locate(), [locate]);

@@ -11,6 +11,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import android.provider.DocumentsContract.Document;
+import android.provider.Settings;
 
 import androidx.activity.result.ActivityResult;
 import androidx.core.content.FileProvider;
@@ -173,6 +174,20 @@ public class PlantiliaNativePlugin extends Plugin {
                 while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
             }
             counts[0]++;
+        }
+    }
+
+    /** Abre los ajustes de ubicación del teléfono o los permisos de la app. */
+    @PluginMethod
+    public void openSettings(PluginCall call) {
+        Intent intent = "app".equals(call.getString("target"))
+                ? new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null))
+                : new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+        try {
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (ActivityNotFoundException e) {
+            call.reject("No se pudieron abrir los ajustes.");
         }
     }
 

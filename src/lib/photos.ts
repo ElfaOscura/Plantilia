@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import exifr from 'exifr';
 import { Category, Photo, SLOTS, Slot } from '../types';
 import * as fs from './fs';
-import { currentLocation } from './geo';
+import { registerLocation } from '../components/LocationPrompt';
 import { prepareImage } from './image';
 import { deletePlant, getPlant, newPlant, notify, photoPaths, updatePlant } from './store';
 
@@ -107,12 +107,12 @@ export async function savePhoto(id: string, slot: Slot, blob: Blob, source: Sour
     return 'Ubicación leída de la propia foto.';
   }
   try {
-    const location = await currentLocation();
+    const location = await registerLocation();
     if (!getPlant(id)?.location) await updatePlant(id, { location });
     return source === 'gallery'
       ? 'La foto no trae GPS: se guardó tu ubicación actual. Corrígela en el mapa si fue tomada en otro sitio.'
       : 'Ubicación guardada.';
   } catch (e: any) {
-    return e?.message?.includes('Permiso') ? e.message : 'No se pudo obtener el GPS. Inténtalo de nuevo o marca el punto en el mapa.';
+    return e?.message ?? String(e);
   }
 }

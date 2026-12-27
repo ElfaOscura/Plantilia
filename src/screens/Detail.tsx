@@ -7,7 +7,7 @@ import { cropSquare } from '../components/Cropper';
 import LeafletMap from '../components/LeafletMap';
 import PhotoImg from '../components/PhotoImg';
 import { remove } from '../lib/fs';
-import { currentLocation } from '../lib/geo';
+import { registerLocation } from '../components/LocationPrompt';
 import { openInLens } from '../lib/native';
 import { pickPhoto, savePhoto, Source } from '../lib/photos';
 import { deletePlant, photoPaths, updatePlant, useStore } from '../lib/store';
@@ -82,7 +82,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
 
   const locate = () =>
     run('Obteniendo ubicación…', async () => {
-      await updatePlant(id, { location: await currentLocation() });
+      await updatePlant(id, { location: await registerLocation() });
       return 'Ubicación guardada.';
     });
 

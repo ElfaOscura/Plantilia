@@ -6,6 +6,7 @@ interface PlantiliaNative {
   pickFolder(): Promise<{ name: string }>;
   getFolder(): Promise<{ name: string }>;
   syncFolder(): Promise<{ copied: number; unchanged: number }>;
+  openSettings(o: { target: 'location' | 'app' }): Promise<void>;
   openLens(o: { fileName: string }): Promise<{ target: 'lens' | 'chooser' }>;
   /** packageName vacío = menú Compartir del sistema */
   shareZip(o: { fileName: string; packageName: string }): Promise<void>;

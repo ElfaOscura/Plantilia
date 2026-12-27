@@ -4,6 +4,7 @@ import { FolderOpen, Home as HomeIcon, Map, Moon as MoonNav, Images, Sprout } fr
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Terms from './components/Terms';
 import { acceptTerms, termsAccepted } from './lib/legal';
+import LocationPromptHost from './components/LocationPrompt';
 import CropperHost, { cropSquare } from './components/Cropper';
 import { warmUp } from './lib/faces';
 import { recoverPending } from './lib/photos';
@@ -145,6 +146,7 @@ export default function App() {
   return (
     <div className="app">
       <CropperHost />
+      <LocationPromptHost />
       {(notice || saveError) && (
         <button className="banner" onClick={dismissNotice}>{saveError || notice}</button>
       )}

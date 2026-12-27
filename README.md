@@ -62,4 +62,3 @@ Requiere Node 22 o superior.
 - [ ] Buscar con Google Lens
 - [ ] Elegir carpeta y sincronizar
 - [ ] Exportar e importar ZIP
-"# Plantilia" 
