@@ -182,4 +182,3 @@ dd { font-weight: 700; overflow-wrap: anywhere; }
 .ai { display: grid; gap: 8px; }
 .suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 2px solid var(--gold-line); border-radius: 14px; text-align: left; }
 .suggestion em { display: block; font-weight: 700; color: var(--gold); }
-.bridge { text-align: left; }

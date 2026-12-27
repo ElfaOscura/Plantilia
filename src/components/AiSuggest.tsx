@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { aiConsent, bridgeUrl, giveAiConsent, suggestSpecies, Suggestion } from '../lib/ai';
+import { aiConsent, giveAiConsent, suggestSpecies, Suggestion } from '../lib/ai';
 import { updatePlant } from '../lib/store';
 import { Plant } from '../types';
 
@@ -13,7 +13,6 @@ export default function AiSuggest({ plant }: { plant: Plant }) {
   const ask = async () => {
     setMessage('');
     setResults([]);
-    if (!bridgeUrl()) return setMessage('Primero configura el puente: Inicio → engranaje → Puente de IA.');
     if (!aiConsent()) {
       if (!confirm('La foto de la planta se enviará por internet a Pl@ntNet para identificarla. No se envía tu ubicación. ¿Continuar?')) return;
       giveAiConsent();

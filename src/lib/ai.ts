@@ -1,7 +1,8 @@
 import { Plant } from '../types';
 import * as fs from './fs';
 
-const URL_KEY = 'plantilia.bridge';
+/** Puente propio en Cloudflare (ver bridge/GUIA.md). La clave de Pl@ntNet está allí, no en la app. */
+const BRIDGE_URL = 'https://plantilia-puente.elfadesigns.workers.dev/';
 const OK_KEY = 'plantilia.aiConsent';
 
 export interface Suggestion {
@@ -25,24 +26,8 @@ const write = (key: string, value: string) => {
   }
 };
 
-export const bridgeUrl = () => read(URL_KEY);
 export const aiConsent = () => read(OK_KEY) === '1';
 export const giveAiConsent = () => write(OK_KEY, '1');
-
-/** Devuelve false si la dirección no es válida. Vacío = desactivar. */
-export function saveBridgeUrl(value: string): boolean {
-  const v = value.trim();
-  if (v) {
-    try {
-      const u = new URL(v);
-      if (u.protocol !== 'https:' && !(u.protocol === 'http:' && u.hostname === 'localhost')) return false;
-    } catch {
-      return false;
-    }
-  }
-  write(URL_KEY, v);
-  return true;
-}
 
 /** Envía solo la imagen (sin ubicación ni datos de la ficha). */
 export async function suggestSpecies(plant: Plant): Promise<Suggestion[]> {
@@ -54,13 +39,13 @@ export async function suggestSpecies(plant: Plant): Promise<Suggestion[]> {
 
   let response: Response;
   try {
-    response = await fetch(bridgeUrl(), { method: 'POST', body: form, signal: AbortSignal.timeout(30000) });
+    response = await fetch(BRIDGE_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(30000) });
   } catch {
-    throw new Error('No se pudo conectar. Revisa tu internet y la dirección del puente.');
+    throw new Error('No se pudo conectar. Revisa tu conexión a internet.');
   }
   const data = await response.json().catch(() => null);
   if (!response.ok || !Array.isArray(data?.results)) {
-    throw new Error(data?.error ?? 'La dirección no respondió como un puente de Plantilia.');
+    throw new Error(data?.error ?? 'El servicio de identificación no respondió correctamente.');
   }
   return data.results;
 }
