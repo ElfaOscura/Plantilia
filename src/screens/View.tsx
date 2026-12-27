@@ -35,6 +35,7 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
   const rows = [
     plant.category === 'mi-jardin' && ['Ubicación en casa', plant.placement && (plant.placement === 'interior' ? 'Interior' : 'Exterior')],
     plant.category === 'mi-jardin' && ['Maceta o zona', plant.potZone],
+    plant.category === 'lugar' && ['Nombre del lugar', plant.placeName],
     plant.category === 'lugar' && ['Viaje o destino', plant.trip],
     plant.category === 'lugar' && ['País', plant.country],
     plant.category === 'lugar' && ['Ruta', plant.route],

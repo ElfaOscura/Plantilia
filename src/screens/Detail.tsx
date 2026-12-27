@@ -103,7 +103,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
     setMsg('Nombre guardado en la ficha.');
   };
 
-  const field = (label: string, key: 'commonName' | 'scientificName' | 'potZone' | 'trip' | 'country' | 'route', hint = '') => (
+  const field = (label: string, key: 'commonName' | 'scientificName' | 'potZone' | 'placeName' | 'trip' | 'country' | 'route', hint = '') => (
     <label>
       {label}
       <input value={plant[key]} placeholder={hint} onChange={(e) => set({ [key]: e.target.value })} />
@@ -183,6 +183,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
           )}
           {plant.category === 'lugar' && (
             <>
+              {field('Nombre del lugar', 'placeName', 'Ej. Laguna de Mucubají')}
               {field('Viaje o destino', 'trip', 'Ej. Semana Santa en Mérida')}
               {field('País', 'country')}
               {field('Ruta (opcional)', 'route')}

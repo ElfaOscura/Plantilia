@@ -37,6 +37,8 @@ export interface Plant {
   notes: string;
   placement: '' | 'interior' | 'exterior';
   potZone: string;
+  /** Nombre del sitio (categoría "Lugar") */
+  placeName: string;
   trip: string;
   country: string;
   route: string;

@@ -35,6 +35,7 @@ export function toPlant(raw: unknown): Plant | null {
     notes: str(r.notes),
     placement: r.placement === 'interior' || r.placement === 'exterior' ? r.placement : '',
     potZone: str(r.potZone),
+    placeName: str(r.placeName),
     trip: str(r.trip),
     country: str(r.country),
     route: str(r.route),

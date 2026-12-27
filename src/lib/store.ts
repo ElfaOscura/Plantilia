@@ -142,6 +142,7 @@ export function newPlant(category: Category): Plant {
     notes: '',
     placement: '',
     potZone: '',
+    placeName: '',
     trip: '',
     country: '',
     route: '',
@@ -183,7 +184,7 @@ export function isEmpty(p: Plant) {
     !Object.keys(p.photos).length &&
     !p.location &&
     !p.placement &&
-    ![p.commonName, p.scientificName, p.notes, p.potZone, p.trip, p.country, p.route].some((s) => s.trim())
+    ![p.commonName, p.scientificName, p.notes, p.potZone, p.placeName, p.trip, p.country, p.route].some((s) => s.trim())
   );
 }
 

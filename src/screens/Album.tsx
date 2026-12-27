@@ -11,7 +11,7 @@ export const plantName = (p: Plant) => p.commonName.trim() || 'Sin nombre';
 export function subtitle(p: Plant) {
   if (p.category === 'mi-jardin')
     return [p.placement && (p.placement === 'interior' ? 'Interior' : 'Exterior'), p.potZone].filter(Boolean).join(' · ');
-  if (p.category === 'lugar') return [p.trip, p.country].filter(Boolean).join(' · ');
+  if (p.category === 'lugar') return [p.placeName || p.trip, p.country].filter(Boolean).join(' · ');
   return p.location ? new Date(p.location.date).toLocaleDateString('es') : 'Sin ubicación';
 }
 
@@ -21,7 +21,7 @@ export default function Album(props: { category: Category; onCategory: (c: Categ
   const needle = q.trim().toLowerCase();
   const list = plants
     .filter((p) => p.category === props.category)
-    .filter((p) => !needle || [p.commonName, p.scientificName, p.trip, p.country, p.potZone].join(' ').toLowerCase().includes(needle))
+    .filter((p) => !needle || [p.commonName, p.scientificName, p.placeName, p.trip, p.country, p.potZone].join(' ').toLowerCase().includes(needle))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return (
