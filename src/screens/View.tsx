@@ -2,6 +2,7 @@ import { ChevronLeft, MapPin, Pencil, Share2, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import CategoryIcon from '../components/CategoryIcon';
 import LeafletMap from '../components/LeafletMap';
+import ToTop from '../components/ToTop';
 import PhotoImg from '../components/PhotoImg';
 import ShareCard from '../components/ShareCard';
 import { useStore } from '../lib/store';
@@ -106,6 +107,7 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
             />
           </section>
         )}
+        <ToTop />
       </main>
 
       {sharing && <ShareCard plant={plant} photo={current && plant.photos[current.id]!.path} onClose={closeShare} />}

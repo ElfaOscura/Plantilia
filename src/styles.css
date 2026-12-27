@@ -182,3 +182,23 @@ dd { font-weight: 700; overflow-wrap: anywhere; }
 .ai { display: grid; gap: 8px; }
 .suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 2px solid var(--gold-line); border-radius: 14px; text-align: left; }
 .suggestion em { display: block; font-weight: 700; color: var(--gold); }
+
+/* Cabecera y menú siempre visibles: solo se desplaza el contenido. */
+.app { height: 100dvh; }
+.bottom, .bar { flex: none; }
+.main { min-height: 0; overscroll-behavior: contain; }
+.top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+
+/* Barra de desplazamiento */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--leaf); border-radius: 99px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--pink); }
+/* Firefox. En Chrome estas propiedades anularían el estilo de arriba. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--leaf) transparent; }
+}
+
+.totop { position: sticky; bottom: 8px; height: 0; z-index: 30; }
+.totop button { position: absolute; bottom: 0; left: 0; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--leaf); border: 2px solid var(--gold-line); box-shadow: 0 4px 14px #0004; }
+.main:not(.flush) { padding-bottom: calc(70px + var(--bottom, 0px)); }

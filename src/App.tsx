@@ -2,6 +2,7 @@ import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { FolderOpen, Home as HomeIcon, Map, Moon as MoonNav, Images, Sprout } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ToTop from './components/ToTop';
 import Terms from './components/Terms';
 import { acceptTerms, termsAccepted } from './lib/legal';
 import LocationPromptHost from './components/LocationPrompt';
@@ -180,6 +181,7 @@ export default function App() {
             {tab === 'map' && <MapScreen onOpen={show} />}
             {tab === 'moon' && <Moon />}
             {tab === 'storage' && <Storage />}
+            {tab !== 'map' && <ToTop />}
           </main>
           <nav className="bottom">
             {NAV.map(({ id, label, Icon }) => (

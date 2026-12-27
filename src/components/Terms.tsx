@@ -1,5 +1,6 @@
 import { Check, ChevronLeft, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import ToTop from './ToTop';
 import { SECTIONS, TERMS_DATE } from '../lib/legal';
 
 /** Con onAccept es la pantalla del primer uso; con onClose, de consulta. */
@@ -40,6 +41,7 @@ export default function Terms({ onClose, onAccept }: { onClose?: () => void; onA
             <button className="btn primary big" disabled={!checked} onClick={onAccept}><Check size={20} /> Continuar</button>
           </>
         )}
+        <ToTop />
       </div>
     </div>
   );

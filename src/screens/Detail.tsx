@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { cropSquare } from '../components/Cropper';
 import AiSuggest from '../components/AiSuggest';
 import LeafletMap from '../components/LeafletMap';
+import ToTop from '../components/ToTop';
 import PhotoImg from '../components/PhotoImg';
 import { remove } from '../lib/fs';
 import { registerLocation } from '../components/LocationPrompt';
@@ -229,6 +230,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
         >
           Eliminar ficha
         </button>
+        <ToTop />
       </main>
 
       {choose && (
