@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1628">
+  <title>Plantilia: álbum y mapa de tus plantas</title>
+  <meta name="description" content="Dale nombre a tus plantas, organízalas y mapéalas, y consulta qué luna es para cuidarlas mejor. App gratis para Android.">
+  <meta property="og:title" content="Plantilia: álbum y mapa de tus plantas">
+  <meta property="og:description" content="Dale nombre a tus plantas, organízalas y mapéalas, y consulta qué luna es para cuidarlas mejor. App gratis para Android.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="glow overflow-hidden">
+  <div class="wrap flex items-center justify-between py-4">
+    <a href="./" class="flex items-center gap-2 font-display text-2xl font-extrabold text-leaf"><img src="./icon.svg" alt="" width="36" height="36" class="rounded-xl">Plantilia</a>
+    <a data-apk href="#" class="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"><i data-lucide="download" class="size-4"></i>Descargar</a>
+  </div>
+  <div class="wrap grid items-center gap-8 pt-4 pb-14 md:grid-cols-[1.15fr_1fr] md:pt-8">
+    <div class="text-center md:text-left">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl">Dale nombre a tus plantas, organízalas y mapéalas.</h1>
+      <p class="mx-auto mt-5 max-w-md text-lg text-mist md:mx-0">No olvides saber qué luna es para mejorar sus cuidados.</p>
+      <div class="mt-7 flex flex-col items-center gap-3 md:items-start">
+        <a data-apk href="#" class="btn"><i data-lucide="sprout"></i>Probar ahora</a>
+        <p class="text-sm text-mist">Gratis para Android, sin cuentas ni publicidad.</p>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-5">
+      <div id="stage" tabindex="0" role="group" aria-label="Teléfono con la app. Arrástralo o usa las flechas para girarlo." class="rounded-3xl p-4">
+        <div id="phone"><div class="face"><img id="screen" src="./capturas/inicio.png" alt="Pantalla de Plantilia: Inicio" draggable="false"></div></div>
+      </div>
+      <div class="glass flex gap-1 rounded-full p-1" role="group" aria-label="Elegir pantalla"><button type="button" data-shot="./capturas/inicio.png" aria-pressed="true" class="rounded-full px-4 py-1.5 text-sm font-semibold aria-pressed:bg-leaf aria-pressed:text-night">Inicio</button><button type="button" data-shot="./capturas/album.png" aria-pressed="false" class="rounded-full px-4 py-1.5 text-sm font-semibold aria-pressed:bg-leaf aria-pressed:text-night">Álbum</button><button type="button" data-shot="./capturas/ficha.png" aria-pressed="false" class="rounded-full px-4 py-1.5 text-sm font-semibold aria-pressed:bg-leaf aria-pressed:text-night">Ficha</button><button type="button" data-shot="./capturas/luna.png" aria-pressed="false" class="rounded-full px-4 py-1.5 text-sm font-semibold aria-pressed:bg-leaf aria-pressed:text-night">Luna</button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap py-20" aria-labelledby="t-ben">
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <h2 id="t-ben">¿Cómo se llamaba esa planta?</h2>
+    <p class="mt-4 text-mist">Las fotos se pierden en la galería, el nombre se olvida y ya no sabes dónde viste aquella flor. Plantilia junta todo en una ficha por planta.</p>
+  </div>
+  <div class="mt-16 space-y-20">
+    <article class="reveal grid items-center gap-8 md:grid-cols-2 md:gap-16">
+      <div class=""><span class="icon"><i data-lucide="scan-search"></i></span><h3 class="mt-4 text-2xl md:text-3xl">Cada planta, con su nombre</h3><p class="mt-3 max-w-md text-mist">Guarda el nombre común y el científico. Si no lo sabes, pide una sugerencia con IA o búscala con Google Lens.</p></div>
+      <img class="shot" src="./capturas/ficha.png" alt="Ficha de una costilla de Adán con sus dos nombres" loading="lazy" width="780" height="1688">
+    </article>
+    <article class="reveal grid items-center gap-8 md:grid-cols-2 md:gap-16">
+      <div class="md:order-2"><span class="icon"><i data-lucide="flower-2"></i></span><h3 class="mt-4 text-2xl md:text-3xl">Ordenadas como tú las vives</h3><p class="mt-3 max-w-md text-mist">Separa las de tu jardín, las que encuentras en la ciudad y las de tus viajes. En casa puedes anotar la maceta o la zona.</p></div>
+      <img class="shot md:order-1" src="./capturas/album.png" alt="Álbum Mi jardín con cuatro plantas" loading="lazy" width="780" height="1688">
+    </article>
+    <article class="reveal grid items-center gap-8 md:grid-cols-2 md:gap-16">
+      <div class=""><span class="icon"><i data-lucide="map-pinned"></i></span><h3 class="mt-4 text-2xl md:text-3xl">Vuelve a donde la viste</h3><p class="mt-3 max-w-md text-mist">Las plantas de la ciudad y de tus viajes quedan marcadas en un mapa que puedes filtrar por categoría o viaje.</p></div>
+      <img class="shot" src="./capturas/mapa.png" alt="Mapa con marcadores de plantas" loading="lazy" width="780" height="1688">
+    </article>
+    <article class="reveal grid items-center gap-8 md:grid-cols-2 md:gap-16">
+      <div class="md:order-2"><span class="icon"><i data-lucide="share-2"></i></span><h3 class="mt-4 text-2xl md:text-3xl">Lista para presumir</h3><p class="mt-3 max-w-md text-mist">Convierte una ficha en una imagen vertical con la foto y sus nombres, y envíala a quien quieras.</p></div>
+      <img class="shot md:order-1" src="./capturas/compartir.png" alt="Imagen para compartir de Monstera deliciosa" loading="lazy" width="780" height="1688">
+    </article>
+  </div>
+</section>
+
+<section class="bg-paper py-20 text-forest" aria-labelledby="t-pasos">
+  <div class="wrap">
+    <h2 id="t-pasos" class="reveal text-center">Cómo funciona, en tres pasos</h2>
+    <ol class="reveal mt-12 grid gap-6 md:grid-cols-3">
+      <li class="rounded-3xl bg-white p-5 text-center shadow-xl shadow-forest/10">
+        <img class="mx-auto h-80 w-full rounded-2xl border border-forest/10 object-cover object-top" src="./capturas/inicio.png" alt="Pantalla de inicio con el botón Tomar foto" loading="lazy" width="780" height="1688">
+        <span class="relative mx-auto -mt-5 flex size-10 items-center justify-center rounded-full bg-fuchsia font-display text-lg font-extrabold text-white ring-4 ring-white">1</span>
+        <h3 class="mt-3">Toma la foto</h3><p class="mt-2 text-forest/80">Con la cámara o desde la galería, y recórtala en cuadrado.</p>
+      </li>
+      <li class="rounded-3xl bg-white p-5 text-center shadow-xl shadow-forest/10">
+        <img class="mx-auto h-80 w-full rounded-2xl border border-forest/10 object-cover object-top" src="./capturas/ficha.png" alt="Ficha de una planta" loading="lazy" width="780" height="1688">
+        <span class="relative mx-auto -mt-5 flex size-10 items-center justify-center rounded-full bg-fuchsia font-display text-lg font-extrabold text-white ring-4 ring-white">2</span>
+        <h3 class="mt-3">Ponle nombre</h3><p class="mt-2 text-forest/80">Completa la ficha a mano o con ayuda de la IA.</p>
+      </li>
+      <li class="rounded-3xl bg-white p-5 text-center shadow-xl shadow-forest/10">
+        <img class="mx-auto h-80 w-full rounded-2xl border border-forest/10 object-cover object-top" src="./capturas/album.png" alt="Álbum de plantas" loading="lazy" width="780" height="1688">
+        <span class="relative mx-auto -mt-5 flex size-10 items-center justify-center rounded-full bg-fuchsia font-display text-lg font-extrabold text-white ring-4 ring-white">3</span>
+        <h3 class="mt-3">Encuéntrala después</h3><p class="mt-2 text-forest/80">En tu álbum y, si fue en la calle o de viaje, en el mapa.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap py-20" aria-labelledby="t-luna">
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <h2 id="t-luna">¿Qué luna es hoy?</h2>
+    <p class="mt-4 text-mist">Pruébalo aquí mismo. Cambia la fecha para planear siembras y podas.</p>
+  </div>
+  <div class="reveal glass mx-auto mt-10 grid max-w-3xl items-center gap-8 rounded-[2rem] p-6 sm:grid-cols-[auto_1fr] sm:p-10">
+    <svg id="moonsvg" viewBox="0 0 100 100" class="mx-auto size-40" role="img" aria-labelledby="moonname"></svg>
+    <div aria-live="polite">
+      <label class="text-sm text-mist">Fecha <input id="moondate" type="date" min="1900-01-01" max="2100-12-31" class="ml-2 rounded-xl border border-white/20 bg-night px-3 py-1.5 text-ink [color-scheme:dark]"></label>
+      <h3 id="moonname" class="mt-4 text-3xl text-gold">Calendario lunar</h3>
+      <p id="moonlight" class="text-sm text-mist"></p>
+      <p id="moontext" class="mt-3"></p>
+      <p class="mt-3"><strong class="text-leaf">Buen momento para:</strong> <span id="moongood"></span></p>
+      <p><strong class="text-rose">Mejor evitar:</strong> <span id="moonavoid"></span></p>
+      <p class="mt-3 text-sm text-mist">Saber popular, sin respaldo científico.</p>
+    </div>
+  </div>
+  <div id="videobox" class="mt-12" hidden>
+    <video id="video" class="mx-auto max-h-[36rem] rounded-3xl border-8 border-black" controls playsinline preload="metadata" aria-label="Demostración de Plantilia"></video>
+  </div>
+</section>
+
+<section id="opiniones" class="wrap py-20" aria-labelledby="t-op" hidden>
+  <h2 id="t-op" class="text-center">Quienes ya cultivan su álbum</h2>
+  <p id="descargas" class="mt-4 text-center text-mist" hidden><strong id="total" class="font-display text-4xl text-gold"></strong> <span id="totallabel">descargas</span></p>
+  <div id="testimonios" class="mt-10 grid gap-4 md:grid-cols-3"></div>
+</section>
+
+<section class="wrap py-20" aria-labelledby="t-faq">
+  <h2 id="t-faq" class="reveal text-center">Preguntas frecuentes</h2>
+  <div class="reveal mx-auto mt-10 max-w-3xl space-y-3"><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿Cuánto cuesta?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">Nada. Plantilia se descarga gratis, no tiene publicidad y no pide crear una cuenta.</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿Funciona en iPhone?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">Por ahora la descarga es solo para Android (archivo APK).</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿Cómo instalo el APK?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">Toca “Probar ahora”, abre el archivo descargado y, cuando Android lo pida, permite instalar apps desde tu navegador. Después puedes volver a desactivar ese permiso.</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿Dónde se guardan mis fotos?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">En tu teléfono. En Android, si desinstalas la app se borran, así que exporta un respaldo ZIP de vez en cuando o súbelo a tu nube.</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿Necesito internet?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">Para registrar plantas y ver la luna, no. Sí hace falta para el fondo del mapa, las sugerencias de nombre con IA y Google Lens.</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿La IA acierta siempre?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">No. Es una sugerencia para orientarte. Nunca comas ni uses como medicina una planta basándote en ella.</p>
+      </details><details class="glass rounded-2xl px-5">
+        <summary class="flex list-none items-center justify-between gap-4 py-4 font-semibold">¿La luna de verdad influye en las plantas?<i data-lucide="chevron-down" class="size-5 shrink-0 text-leaf transition"></i></summary>
+        <p class="pb-5 text-mist">Es un saber tradicional de la jardinería. La ciencia no ha demostrado ese efecto, así que úsalo como guía y no como regla.</p>
+      </details></div>
+</section>
+
+<section class="wrap pb-20" aria-labelledby="t-cta">
+  <div class="reveal glow rounded-[2.5rem] border border-white/10 px-6 py-14 text-center">
+    <i data-lucide="tree-deciduous" class="mx-auto size-12 text-leaf"></i>
+    <h2 id="t-cta" class="mt-4">Tu próxima planta merece un nombre</h2>
+    <p class="mt-3 text-mist">Descarga Plantilia y empieza tu álbum hoy.</p>
+    <a data-apk href="#" class="btn mt-7"><i data-lucide="download"></i>Probar ahora</a>
+  </div>
+</section>
+</main>
+<footer class="border-t border-white/10 py-8">
+  <div class="wrap flex flex-col items-center gap-4 text-sm text-mist sm:flex-row sm:justify-between">
+    <p>Plantilia, tu álbum de plantas.</p>
+    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <li><a class="hover:text-leaf" href="./privacidad.html">Política de privacidad</a></li>
+      <li><a class="hover:text-leaf" href="./terminos.html">Términos</a></li>
+      <li><a class="inline-flex items-center gap-1.5 hover:text-leaf" data-mail href="#"><i data-lucide="mail" class="size-4"></i>Soporte</a></li>
+    </ul>
+  </div>
+</footer>
+<button id="totop" type="button" class="glass flex size-12 items-center justify-center rounded-full text-leaf" aria-label="Volver arriba"><i data-lucide="arrow-up"></i></button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

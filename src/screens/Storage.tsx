@@ -1,3 +1,4 @@
+import Loader from '../components/Loader';
 import { FileArchive, FolderOpen, RefreshCw, Stethoscope, X } from 'lucide-react';
 import { CloudUpload } from 'lucide-react';
 import CloudSheet from '../components/CloudSheet';
@@ -67,7 +68,8 @@ export default function Storage() {
   return (
     <div className="storage">
       <header className="top"><h1>Almacenamiento</h1></header>
-      {(busy || msg) && <p className="note" role="status">{busy || msg}</p>}
+      {busy && <Loader overlay label={busy} />}
+      {msg && <p className="note" role="status">{msg}</p>}
 
       <section>
         <h3><FolderOpen size={18} /> Carpeta Plantilia</h3>

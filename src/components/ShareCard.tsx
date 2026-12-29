@@ -1,3 +1,4 @@
+import Loader, { Dots } from './Loader';
 import { Download, Share2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { platform } from '../lib/native';
@@ -11,6 +12,7 @@ export default function ShareCard({ plant, photo, onClose }: { plant: Plant; pho
   const [image, setImage] = useState<Blob | null>(null);
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -41,7 +43,7 @@ export default function ShareCard({ plant, photo, onClose }: { plant: Plant; pho
 
   return (
     <div className="viewer sharecard" role="dialog" aria-modal="true" aria-label="Compartir ficha">
-      {url ? <img src={url} alt="Imagen para compartir" /> : <p className="ph">{error || 'Creando imagen…'}</p>}
+      {url ? <img src={url} alt="Imagen para compartir" /> : <div className="waiting">{error ? <p>{error}</p> : <Loader label="Creando imagen…" />}</div>}
       {plant.category !== 'mi-jardin' && plant.location && <small>La imagen y el texto incluyen la ubicación.</small>}
       <div className="row">
         <button className="btn" onClick={onClose}><X size={20} /> Cerrar</button>
@@ -50,13 +52,15 @@ export default function ShareCard({ plant, photo, onClose }: { plant: Plant; pho
         )}
         <button
           className="btn primary"
-          disabled={!image}
+          disabled={!image || sending}
           onClick={async () => {
+            setSending(true);
             const message = await sharePlant(plant, image!);
+            setSending(false);
             if (message) notify(message);
           }}
         >
-          <Share2 size={20} /> Compartir
+          {sending ? <Dots /> : <Share2 size={20} />} Compartir
         </button>
       </div>
     </div>

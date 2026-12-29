@@ -1,3 +1,4 @@
+import { Dots } from '../components/Loader';
 import { LocateFixed, Maximize, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import CategoryIcon from '../components/CategoryIcon';
@@ -93,7 +94,10 @@ export default function MapScreen({ onOpen }: { onOpen: (id: string) => void }) 
         }))}
       />
       <div className="mapbar">
-        <span role="status">{status || (view === 'country' && country ? country.name : '')}</span>
+        <span role="status">
+          {status || (view === 'country' && country ? country.name : '')}
+          {status.endsWith('…') && <Dots />}
+        </span>
         <button className="chip" onClick={() => void locate()}><LocateFixed size={18} /> Mi país</button>
         <button className="chip" onClick={() => setView('pins')}><Maximize size={18} /> Ver pines</button>
       </div>

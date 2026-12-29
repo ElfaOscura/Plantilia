@@ -1,6 +1,9 @@
+# Compilación de prueba (APK debug). Para publicar usa release.yml.
 name: APK de Android
 on:
   push:
+    branches: [main, master]
+    paths-ignore: ['web/**', '**.md']
   workflow_dispatch:
 jobs:
   apk:

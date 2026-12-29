@@ -1,6 +1,7 @@
+import Loader from './components/Loader';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { FolderOpen, Home as HomeIcon, Map, Moon as MoonNav, Images, Sprout } from 'lucide-react';
+import { FolderOpen, Home as HomeIcon, Map, Moon as MoonNav, Images } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ToTop from './components/ToTop';
 import Terms from './components/Terms';
@@ -129,8 +130,7 @@ export default function App() {
   if (!ready)
     return (
       <div className="splash">
-        <Sprout className="logo" size={72} />
-        <h1>Plantilia</h1>
+          <Loader label="Plantilia" />
       </div>
     );
 

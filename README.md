@@ -1,68 +1,59 @@
-# 🌿 Plantilia
+<div align="center">
 
-Álbum de plantas (Mi jardín, Ciudad, Lugar) que guarda todo dentro del teléfono.
-Hecha con Capacitor 8, React y TypeScript.
+<img src="public/icon.svg" width="96" alt="Icono de Plantilia">
 
-## Pantallas
+# Plantilia
 
-Inicio (tomar foto) · Álbum · Mapa (centrado en tu país) · Luna · Almacenamiento.
-Las fases lunares y el país se calculan sin conexión. La influencia lunar en las plantas
-es saber popular, sin respaldo científico.
+**Dale nombre a tus plantas, organízalas y mapéalas.**
+No olvides saber qué luna es para mejorar sus cuidados.
 
-## IA para nombres científicos (opcional)
+[**⬇️ Descargar para Android**](../../releases/latest/download/Plantilia.apk)
 
-Ver `bridge/GUIA.md`.
+<img src="web/public/capturas/inicio.png" width="23%" alt="Inicio">
+<img src="web/public/capturas/album.png" width="23%" alt="Álbum">
+<img src="web/public/capturas/ficha.png" width="23%" alt="Ficha">
+<img src="web/public/capturas/luna.png" width="23%" alt="Calendario lunar">
 
-## Obtener el APK sin instalar nada (GitHub)
+<sub>Capturas con plantas ilustradas de ejemplo.</sub>
 
-1. Crea un repositorio en github.com (puede ser privado).
-2. Descomprime el ZIP y sube **el contenido** de la carpeta `plantilia`.
-   La forma más segura es GitHub Desktop, que incluye las carpetas ocultas.
-   Si subes por la web y falta `.github`, usa *Add file → Create new file*, escribe
-   `.github/workflows/android.yml` y pega el contenido de ese archivo.
-3. Abre la pestaña **Actions → APK de Android** y espera a que termine en verde.
-4. Descarga el artefacto **plantilia-apk**, descomprímelo y abre `app-debug.apk` en tu Android.
-   El sistema pedirá permitir la instalación desde esa fuente.
+</div>
 
-## Compilar en tu ordenador
+## Qué puedes hacer
 
-Requiere Node 22 o superior.
+- 🌱 **Registrar** plantas con foto, nombre común, nombre científico y notas.
+- 🗂️ **Organizarlas** en Mi jardín, Ciudad y Lugar (viajes).
+- 🗺️ **Ubicarlas** en un mapa, filtrando por categoría o viaje.
+- 🔎 **Identificarlas** con sugerencias de IA o Google Lens.
+- 🌙 **Consultar la luna** de hoy y el calendario del mes.
+- 📤 **Compartir** una imagen con la foto y sus nombres.
+- 💾 **Respaldar** todo en un ZIP y subirlo a tu nube.
 
-    npm install
-    npm run android   # Android Studio (JDK 21)
-    npm run ios       # Mac con Xcode; elige tu equipo en Signing & Capabilities
+## Instalación
 
-`npm run dev` abre una versión de prueba en el navegador.
+1. Descarga `Plantilia.apk` desde tu Android.
+2. Ábrelo y permite instalar apps desde tu navegador cuando se pida.
+3. Listo. Después puedes volver a desactivar ese permiso.
 
-## Dónde se guardan los datos
+Por ahora la descarga es solo para Android.
 
-    Plantilia/
-      plantilia.json        archivo maestro (plantilia.json.bak = copia anterior)
-      mi-jardin/ ciudad/ lugar/   una ficha .json por planta
-      media/<id>/           general-*.webp, detalle-*.webp, flor-*.webp
-      backups/              respaldos ZIP
+## Tus datos
 
-- **Android:** almacenamiento privado de la app. *Se borra al desinstalar.* En
-  Almacenamiento puedes elegir una carpeta (Documents, Pictures…) y sincronizar una copia.
-  La sincronización va del teléfono a esa carpeta y nunca borra nada en ella.
-- **iOS:** Documents, visible en Archivos → En mi iPhone → Plantilia.
+Las fichas y fotos se guardan en tu teléfono: no hay cuentas ni publicidad.
+En Android **se borran al desinstalar**, así que exporta un respaldo de vez en cuando.
+El mapa, la IA y Google Lens usan internet.
 
 ## A tener en cuenta
 
-- Las fotos se guardan en WebP (máx. 800 × 800 px); no se conservan originales.
-- Antes de guardar se buscan rostros en el propio teléfono (modelo en `public/models`).
-  Puede fallar con rostros de perfil, lejanos o tapados, y alguna vez confundir una planta.
-- Al subir una foto sin GPS en Ciudad o Lugar se usa la ubicación actual; corrígela en el mapa
-  si la foto se tomó en otro sitio. El selector de fotos de Android suele ocultar el GPS.
-- El mapa necesita internet para dibujar el fondo (OpenStreetMap). Los datos no.
-- Google Lens es una app externa: copia allí el nombre y pégalo en la ficha.
-- `android/app/plantilia-debug.keystore` es una firma de pruebas para uso personal.
-  Para publicar en Google Play crea una firma propia.
+- Las sugerencias de nombre pueden fallar. No comas ni uses como medicina una planta basándote en la app.
+- La influencia de la luna en las plantas es saber popular, sin respaldo científico.
+- La app es para plantas: intenta detectar rostros y no guarda esas fotos.
 
-## Lista de comprobación en el teléfono
+## Créditos
 
-- [ ] Foto con la cámara y desde la galería
-- [ ] Permiso de ubicación (aceptar y denegar)
-- [ ] Buscar con Google Lens
-- [ ] Elegir carpeta y sincronizar
-- [ ] Exportar e importar ZIP
+Identificación: [Pl@ntNet](https://plantnet.org) · Mapa: © colaboradores de
+[OpenStreetMap](https://www.openstreetmap.org/copyright) · Iconos: [Lucide](https://lucide.dev) ·
+Tipografías: Baloo 2 y Figtree
+
+## Para desarrollar
+
+[Guía de desarrollo](docs/DESARROLLO.md) · [Cómo publicar versiones](docs/PUBLICAR.md)

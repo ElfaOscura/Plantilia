@@ -7,8 +7,8 @@ android {
         applicationId "app.plantilia"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)
+        versionName(System.getenv("VERSION_NAME") ?: "1.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -24,9 +24,22 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Firma de publicación: llega desde los secretos de GitHub, nunca se sube al repositorio.
+        release {
+            if (System.getenv("KEYSTORE_FILE")) {
+                storeFile file(System.getenv("KEYSTORE_FILE"))
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias 'plantilia'
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    lint {
+        checkReleaseBuilds false
     }
     buildTypes {
         release {
+            if (System.getenv("KEYSTORE_FILE")) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

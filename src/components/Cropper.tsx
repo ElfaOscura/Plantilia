@@ -1,3 +1,4 @@
+import Loader from './Loader';
 import { Check, X, ZoomIn } from 'lucide-react';
 import { MAX_SIDE } from '../lib/image';
 import { PointerEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -137,6 +138,7 @@ function Cropper({ url, done }: Request) {
         onPointerUp={up}
         onPointerCancel={up}
       >
+        {!size && !error && <Loader label="Abriendo la foto…" />}
         <img
           ref={image}
           src={url}

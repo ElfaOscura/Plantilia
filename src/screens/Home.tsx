@@ -1,3 +1,4 @@
+import Loader, { Dots } from '../components/Loader';
 import { Camera, ChevronRight, Images, Settings as Settings2 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import Settings from '../components/Settings';
@@ -63,13 +64,15 @@ export default function Home({ category, onCategory, onOpen, onMoon }: Props) {
           ))}
         </div>
         <button className="shutter" disabled={busy} onClick={() => capture('camera')}>
-          <Camera size={56} />
+          {busy ? <Dots /> : <Camera size={56} />}
           <span>{busy ? 'Revisando foto…' : 'Tomar foto'}</span>
         </button>
         <button className="btn" disabled={busy} onClick={() => capture('gallery')}>
           <Images size={20} /> Elegir de la galería
         </button>
       </section>
+
+      {busy && <Loader label="Preparando tu ficha…" />}
 
       <button className="mooncard" onClick={onMoon}>
         <MoonIcon phase={moon.phase} size={48} />

@@ -1,3 +1,4 @@
+import Loader from '../components/Loader';
 import { Capacitor } from '@capacitor/core';
 import { Clipboard } from '@capacitor/clipboard';
 import { Camera, Check, ChevronLeft, Flower2, Images, MapPin, Search } from 'lucide-react';
@@ -118,7 +119,8 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
         <button className="btn primary edit" onClick={onDone}><Check size={20} /> Listo</button>
       </header>
       <main className="main detail">
-        {(busy || msg) && <p className="note" role="status">{busy || msg}</p>}
+        {busy && <Loader overlay label={busy} />}
+        {msg && <p className="note" role="status">{msg}</p>}
 
         <div className="gallery">
           {SLOTS.map((s) => (

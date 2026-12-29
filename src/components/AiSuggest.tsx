@@ -1,3 +1,4 @@
+import Loader, { Dots } from './Loader';
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { aiConsent, giveAiConsent, suggestSpecies, Suggestion } from '../lib/ai';
@@ -42,8 +43,9 @@ export default function AiSuggest({ plant }: { plant: Plant }) {
   return (
     <div className="ai">
       <button type="button" className="btn big" disabled={busy || !hasPhoto} onClick={ask}>
-        <Sparkles size={20} /> {busy ? 'Consultando…' : 'Sugerir con IA'}
+        {busy ? <>Buscando nombres <Dots /></> : <><Sparkles size={20} /> Sugerir con IA</>}
       </button>
+      {busy && <Loader label="Identificando tu planta…" />}
       {message && <p className="hint" role="status">{message}</p>}
       {results.map((s) => (
         <button type="button" key={s.scientific} className="suggestion" onClick={() => choose(s)}>

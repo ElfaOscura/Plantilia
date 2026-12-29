@@ -202,3 +202,24 @@ dd { font-weight: 700; overflow-wrap: anywhere; }
 .totop { position: sticky; bottom: 8px; height: 0; z-index: 30; }
 .totop button { position: absolute; bottom: 0; left: 0; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--leaf); border: 2px solid var(--gold-line); box-shadow: 0 4px 14px #0004; }
 .main:not(.flush) { padding-bottom: calc(70px + var(--bottom, 0px)); }
+
+/* Animaciones de carga (solo transform y opacidad) */
+.loader { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; text-align: center; color: var(--leaf); }
+.sway { display: inline-flex; transform-origin: 50% 100%; animation: sway 1.4s ease-in-out infinite; will-change: transform; }
+.dots { display: inline-flex; gap: 5px; align-items: center; justify-content: center; min-height: 12px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: #4caf63; animation: dot 1s ease-in-out infinite; will-change: transform, opacity; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+.shutter .dots i, .btn.primary .dots i { background: #b6f3a6; }
+.loading-overlay { position: fixed; inset: 0; z-index: 2400; display: grid; place-items: center; background: #0b1f1166; padding: 24px; }
+.loading-overlay .loader { min-width: 220px; max-width: 100%; background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 22px; }
+.waiting { flex: 1; display: grid; place-content: center; }
+.waiting .loader { color: #b6f3a6; }
+.cropframe .loader { position: absolute; inset: 0; justify-content: center; color: #b6f3a6; }
+@keyframes sway { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes dot { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-6px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: pulse 1.6s ease-in-out infinite; }
+  .dots i { animation-name: pulse; }
+  @keyframes pulse { 50% { opacity: .35; } }
+}
