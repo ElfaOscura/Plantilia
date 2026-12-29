@@ -1,4 +1,4 @@
-# Publica Plantilia.apk firmado al crear una etiqueta vX.Y.Z
+# Publica plantilia-vX-Y-Z.apk firmado al crear una etiqueta vX.Y.Z
 name: Publicar release
 on:
   push:
@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,8 +24,8 @@ jobs:
           fi
           echo "VERSION_CODE=$((10#${BASH_REMATCH[1]}*10000 + 10#${BASH_REMATCH[2]}*100 + 10#${BASH_REMATCH[3]}))" >> "$GITHUB_ENV"
           echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Faltan los secretos KEYSTORE_BASE64 y KEYSTORE_PASSWORD"; exit 1
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Faltan secretos de firma en el repositorio"; exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
@@ -38,14 +40,23 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync android
-      - run: sh ./gradlew assembleRelease
+
+      - name: Compilar APK Release firmado
         working-directory: android
+        run: |
+          sh ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_FILE" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
       - name: Crear release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk Plantilia.apk
+          VERSION=$(echo "$GITHUB_REF_NAME" | tr '.' '-')
+          APK_NAME="plantilia-${VERSION}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$APK_NAME"
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
             gh release create "$GITHUB_REF_NAME" --title "Plantilia $VERSION_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" Plantilia.apk --clobber
+          gh release upload "$GITHUB_REF_NAME" "$APK_NAME" --clobber
