@@ -28,9 +28,12 @@ No olvides saber qué luna es para mejorar sus cuidados.
 
 <br>
 
-| Inicio | Álbum | Ficha | Calendario lunar |
-| :---: | :---: | :---: | :---: |
-| <img src="web/public/capturas/inicio.png" width="180" alt="Inicio"> | <img src="web/public/capturas/album.png" width="180" alt="Álbum"> | <img src="web/public/capturas/ficha.png" width="180" alt="Ficha"> | <img src="web/public/capturas/luna.png" width="180" alt="Calendario lunar"> |
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ElfaOscura/Plantilia/main/web/public/capturas/inicio.webp" width="22%" alt="Inicio">
+  <img src="https://raw.githubusercontent.com/ElfaOscura/Plantilia/main/web/public/capturas/album.webp" width="22%" alt="Álbum">
+  <img src="https://raw.githubusercontent.com/ElfaOscura/Plantilia/main/web/public/capturas/ficha.webp" width="22%" alt="Ficha">
+  <img src="https://raw.githubusercontent.com/ElfaOscura/Plantilia/main/web/public/capturas/luna.webp" width="22%" alt="Calendario lunar">
+</p>
 
 <sub>Capturas con plantas ilustradas de ejemplo.</sub>
 
