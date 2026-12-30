@@ -92,6 +92,8 @@ html:has(.modal[open]) { overflow: hidden; }
 
 details summary::-webkit-details-marker { display: none; }
 details[open] summary svg { transform: rotate(180deg); }
+/* Hojita en la esquina de cada pregunta (no gira al abrir) */
+.hoja, details[open] summary svg.hoja { position: absolute; top: -.6rem; left: -.6rem; width: 1.75rem; height: 1.75rem; padding: .35rem; border-radius: 99px; background: var(--color-leaf); color: var(--color-night); transform: none; }
 
 #totop { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; opacity: 0; visibility: hidden; transition: .25s; }
 #totop.show { opacity: 1; visibility: visible; }
@@ -100,3 +102,5 @@ details[open] summary svg { transform: rotate(180deg); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+#testimonios:empty { display: none; } /* sin hueco mientras no haya testimonios */
