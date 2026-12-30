@@ -46,18 +46,6 @@ addEventListener('scroll', markSection, { passive: true });
 addEventListener('resize', markSection);
 markSection();
 
-// Opiniones aparece en el menú cuando la sección recibe datos
-const reviews = document.getElementById('opiniones');
-if (reviews) {
-  new MutationObserver((_, observer) => {
-    if (reviews.hidden) return;
-    for (const li of document.querySelectorAll('[data-opiniones]')) li.hidden = false;
-    if (location.hash === '#opiniones') reviews.scrollIntoView();
-    markSection();
-    observer.disconnect();
-  }).observe(reviews, { attributeFilter: ['hidden'] });
-}
-
 // Volver arriba
 const top = document.getElementById('totop');
 const onScroll = () => top?.classList.toggle('show', scrollY > 600);

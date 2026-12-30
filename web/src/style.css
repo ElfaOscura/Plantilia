@@ -68,6 +68,12 @@
 .dot::before { content: ''; width: .6rem; height: .6rem; border-radius: 99px; background: rgb(234 248 230 / .3); transition: width .25s, background-color .25s; }
 .dot[aria-current]::before { width: 1.4rem; background: var(--color-leaf); }
 
+/* Modal de opinión */
+.modal { margin: auto; width: min(42rem, calc(100% - 1.5rem)); height: min(52rem, calc(100dvh - 1.5rem)); max-width: none; max-height: none; overflow: hidden; border: 1px solid rgb(234 248 230 / .16); border-radius: 1.5rem; background: var(--color-forest); color: var(--color-ink); }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgb(5 12 22 / .75); backdrop-filter: blur(4px); }
+html:has(.modal[open]) { overflow: hidden; }
+
 /* Fondo: luz de invernadero */
 .glow { background: radial-gradient(42rem 32rem at 85% 8%, rgb(159 229 140 / .2), transparent 70%), radial-gradient(34rem 28rem at 62% 85%, rgb(200 29 124 / .24), transparent 70%), var(--color-forest); }
 

@@ -110,10 +110,14 @@
   </div>
 </section>
 
-<section id="opiniones" class="wrap py-20" aria-labelledby="t-op" hidden>
+<section id="opiniones" class="wrap py-20" aria-labelledby="t-op">
   <h2 id="t-op" class="text-center">Quienes ya cultivan su álbum</h2>
   <p id="descargas" class="mt-4 text-center text-mist" hidden><strong id="total" class="font-display text-4xl text-gold"></strong> <span id="totallabel">descargas</span></p>
   <div id="testimonios" class="mt-10 grid gap-4 md:grid-cols-3"></div>
+  <div class="mt-10 text-center">
+    <p class="text-mist">¿Ya usas Plantilia? Cuéntanos cómo te va.</p>
+    <a id="opinar" href="https://docs.google.com/forms/d/e/1FAIpQLSc2QpDvJpysd6qX2oipFFi1jHdJCUcw517iIhpHK1nmvwTsoA/viewform" target="_blank" rel="noopener" class="btn mt-4"><i data-lucide="sprout"></i>Dejar mi opinión</a>
+  </div>
 </section>
 
 <section id="preguntas" class="wrap py-20" aria-labelledby="t-faq">
@@ -151,6 +155,14 @@
   </div>
 </section>
 </main>
+<dialog id="modal-opinion" class="modal" aria-labelledby="t-modal">
+  <div class="flex items-center justify-between gap-4 px-5 py-3">
+    <h2 id="t-modal" class="text-xl">Tu opinión</h2>
+    <button id="cerrar-opinion" type="button" class="glass flex size-11 shrink-0 items-center justify-center rounded-full" aria-label="Cerrar"><i data-lucide="x" class="size-5"></i></button>
+  </div>
+  <iframe class="min-h-0 w-full flex-1 bg-white" data-src="https://docs.google.com/forms/d/e/1FAIpQLSc2QpDvJpysd6qX2oipFFi1jHdJCUcw517iIhpHK1nmvwTsoA/viewform?embedded=true" title="Formulario de opinión">Cargando…</iframe>
+  <p class="px-5 py-3 text-center text-sm text-mist">¿No carga? <a class="text-leaf underline" href="https://docs.google.com/forms/d/e/1FAIpQLSc2QpDvJpysd6qX2oipFFi1jHdJCUcw517iIhpHK1nmvwTsoA/viewform" target="_blank" rel="noopener">Ábrelo en otra pestaña</a>.</p>
+</dialog>
 <footer id="contacto" class="border-t border-white/10 py-8">
   <div class="wrap flex flex-col items-center gap-4 text-sm text-mist sm:flex-row sm:justify-between">
     <p>Plantilia, tu álbum de plantas.</p>

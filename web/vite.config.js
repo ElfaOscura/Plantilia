@@ -19,8 +19,7 @@ const menu = () => ({
       // En las páginas legales los enlaces vuelven primero al inicio
       const base = /(privacidad|terminos)\.html$/.test(ctx.filename) ? './' : '';
       const links = SECTIONS.map(([id, text]) =>
-        // Opiniones se muestra solo cuando la sección tiene datos
-        `<li${id === 'opiniones' ? ' data-opiniones hidden' : ''}><a class="navlink" href="${base}#${id}">${text}</a></li>`,
+        `<li><a class="navlink" href="${base}#${id}">${text}</a></li>`,
       ).join('\n');
       const file = readFileSync(new URL('./src/menu.html', import.meta.url), 'utf8');
       return html.replace('<!--menu-->', file.replaceAll('{{base}}', base).replaceAll('{{links}}', links));

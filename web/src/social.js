@@ -1,7 +1,5 @@
-// Descargas y testimonios. Si no hay datos, la sección no se muestra.
+// Descargas y testimonios. Lo que no tenga datos no se muestra.
 import { REPO, SHEET_CSV } from './config.js';
-
-const section = document.getElementById('opiniones');
 
 async function downloads() {
   if (REPO.startsWith('TU_')) return;
@@ -18,7 +16,6 @@ async function downloads() {
   document.getElementById('total').textContent = total.toLocaleString('es');
   document.getElementById('totallabel').textContent = total === 1 ? 'descarga' : 'descargas';
   document.getElementById('descargas').hidden = false;
-  section.hidden = false;
 }
 
 /** CSV con comillas, comas y saltos de línea dentro de las celdas. */
@@ -69,7 +66,6 @@ async function testimonials() {
     card.append(s, el('blockquote', 'mt-3 break-words', `“${text}”`), el('figcaption', 'mt-4 font-semibold text-mist', r[at.name]?.trim() || 'Anónimo'));
     box.append(card);
   }
-  if (box.children.length) section.hidden = false;
 }
 
 downloads().catch((e) => console.warn('Descargas:', e));

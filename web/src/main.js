@@ -3,6 +3,7 @@ import './phone.js';
 import './carousel.js';
 import './moon.js';
 import './social.js';
+import './review.js';
 import { VIDEO } from './config.js';
 
 if (VIDEO) {
