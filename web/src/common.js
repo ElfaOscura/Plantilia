@@ -2,6 +2,7 @@ import '@fontsource/baloo-2/600.css';
 import '@fontsource/baloo-2/800.css';
 import '@fontsource-variable/figtree';
 import './style.css';
+import './cookies.js';
 import {
   createIcons, ArrowUp, Camera, ChevronDown, ChevronLeft, ChevronRight, Download, Flower2, Leaf, Mail, MapPinned,
   Menu, Moon, ScanSearch, Share2, ShieldCheck, Smartphone, Sprout, TreeDeciduous, X,

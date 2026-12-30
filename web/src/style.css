@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @source "../*.html";
 @source "./*.js";
-@source "./menu.html";
+@source "./partials/*.html";
 
 @theme {
   --color-night: #0a1628;
@@ -146,3 +146,6 @@ html:has(#modal-cookies[open]) #totop {
   user-select: none;
   transition: filter .25s ease;
 }
+/* Modal de cookies: alto según su contenido y con desplazamiento si no cabe */
+.modal.modal-cookies { height: fit-content; max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+.modal-cookies > * { flex-shrink: 0; }
