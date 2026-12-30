@@ -169,7 +169,7 @@ export default function Storage() {
           })}>Exportar ZIP</button>
           <label className={busy ? 'btn disabled' : 'btn'}>
             Importar ZIP
-            <input type="file" accept=".zip,application/zip" hidden disabled={!!busy} onChange={(e) => {
+            <input type="file" hidden disabled={!!busy} onChange={(e) => {
               const file = e.target.files?.[0];
               e.target.value = '';
               if (file) void run('Importando…', async () => {
