@@ -95,14 +95,9 @@ Las fichas y fotografías se guardan **directamente en tu teléfono**. La app no
 - **Iconos:** [Lucide](https://lucide.dev)
 - **Tipografías:** Baloo 2 y Figtree
 
----
-
-## 🛠️ Para desarrollar
-
-<p>
-  <a href="docs/DESARROLLO.md">Guía de desarrollo</a> ·
-  <a href="docs/PUBLICAR.md">Cómo publicar versiones</a>
+<p align="center">
+  Si lo desean invítenme un café ☕<br>
   <a href="https://ko-fi.com/naidi_art">
-  <img src="https://img.shields.io/badge/Apoyar-Ko--fi-0e2a22?style=for-the-badge&logo=kofi&logoColor=9fe58c" alt="Apoyar en Ko-fi">
-</a>
+    <img src="https://img.shields.io/badge/Apoyar-Ko--fi-0e2a22?style=for-the-badge&logo=kofi&logoColor=9fe58c" alt="Apoyar en Ko-fi">
+  </a>
 </p>
