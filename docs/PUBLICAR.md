@@ -25,7 +25,9 @@ En GitHub: **Settings → Secrets and variables → Actions → New repository s
 | Nombre | Valor |
 |---|---|
 | `KEYSTORE_BASE64` | lo que está en el portapapeles |
-| `KEYSTORE_PASSWORD` | tu contraseña |
+| `KEYSTORE_PASSWORD` | contraseña del archivo |
+| `KEY_ALIAS` | `plantilia` (o el alias que usaste) |
+| `KEY_PASSWORD` | contraseña de la clave |
 
 ## 3. Publicar una versión
 
@@ -33,7 +35,7 @@ En GitHub: **Settings → Secrets and variables → Actions → New repository s
 2. En GitHub: **Releases → Draft a new release**.
 3. En *Choose a tag* escribe `v1.0.0` y elige *Create new tag*.
 4. Pulsa **Publish release**.
-5. Espera en **Actions → Publicar release**. Al terminar, `Plantilia.apk` aparece en el release.
+5. Espera en **Actions → Publicar release**. Al terminar, `Plantilia.apk` y `plantilia-v1-0-0.apk` aparecen en el release.
 
 No marques *pre-release*: el botón de descarga apunta a la última versión estable.
 Para la siguiente usa un número mayor (`v1.0.1`, `v1.1.0`).

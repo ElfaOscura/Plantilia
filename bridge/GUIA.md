@@ -32,3 +32,19 @@ El puente acepta la app instalada y `localhost`. Para otra dirección añade la 
 - La clave queda oculta, pero quien conozca la dirección del puente podría gastar tus consultas.
   El freno por IP es orientativo. Para publicar en tiendas, añade un límite más estricto.
 - No escribas la clave en ningún archivo del repositorio.
+
+## Nombres de zona al compartir
+
+El mismo puente convierte las coordenadas en un nombre ("barrio, ciudad") con
+`GET /zona`. Para activarlo, pega el nuevo `worker.js` en tu Worker y pulsa **Deploy**.
+El secreto `PLANTNET_KEY` se conserva.
+
+Usa el servidor público Nominatim de OpenStreetMap. Lee y cumple su política:
+<https://operations.osmfoundation.org/policies/nominatim/>
+
+- Máximo 1 consulta por segundo entre **todos** los usuarios.
+- Solo consultas que provoca una persona; nada de lotes ni repeticiones.
+- Atribución visible a OpenStreetMap y resultados en caché.
+- Pueden bloquearlo o cambiar las condiciones sin aviso. Para apagarlo sin actualizar
+  la app, crea la variable `ZONAS` = `off` en el Worker.
+- Si la app llega a tener muchos usuarios, cambia a un proveedor de pago o propio.

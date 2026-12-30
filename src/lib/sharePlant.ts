@@ -8,7 +8,7 @@ import { platform } from './native';
 export function shareText(p: Plant): string {
   if (p.category === 'mi-jardin') return '';
   const name = p.commonName.trim() || p.scientificName.trim() || 'Planta sin nombre';
-  return p.location ? `${name}\nUbicación: https://www.google.com/maps?q=${p.location.lat.toFixed(6)},${p.location.lng.toFixed(6)}` : name;
+  return p.zone.trim() ? `${name}\nZona: ${p.zone.trim()}` : name;
 }
 
 export function downloadImage(image: Blob) {

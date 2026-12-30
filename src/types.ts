@@ -42,6 +42,8 @@ export interface Plant {
   trip: string;
   country: string;
   route: string;
+  /** Barrio o ciudad; se comparte en lugar de las coordenadas */
+  zone: string;
   location?: GeoPoint;
   photos: Partial<Record<Slot, Photo>>;
   createdAt: string;

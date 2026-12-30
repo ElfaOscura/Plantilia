@@ -39,6 +39,7 @@ export function toPlant(raw: unknown): Plant | null {
     trip: str(r.trip),
     country: str(r.country),
     route: str(r.route),
+    zone: str(r.zone),
     location,
     photos,
     createdAt: str(r.createdAt) || now,

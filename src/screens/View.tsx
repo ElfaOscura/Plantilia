@@ -39,6 +39,7 @@ export default function View({ id, onBack, onEdit }: { id: string; onBack: () =>
     plant.category === 'lugar' && ['Viaje o destino', plant.trip],
     plant.category === 'lugar' && ['País', plant.country],
     plant.category === 'lugar' && ['Ruta', plant.route],
+    plant.category !== 'mi-jardin' && ['Zona', plant.zone],
     ['Registrada', new Date(plant.createdAt).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })],
   ].filter((r): r is string[] => !!r && !!r[1]);
 

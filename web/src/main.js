@@ -1,5 +1,6 @@
 import './common.js';
 import './phone.js';
+import './carousel.js';
 import './moon.js';
 import './social.js';
 import { VIDEO } from './config.js';

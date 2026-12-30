@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { CATEGORIES, Category, Photo, Plant, SLOTS } from '../types';
 import * as fs from './fs';
 import { toPlant } from './validate';
+import { wantsZone, zoneName } from './zone';
 
 const MASTER = 'plantilia.json';
 const BACKUP = 'plantilia.json.bak';
@@ -146,6 +147,7 @@ export function newPlant(category: Category): Plant {
     trip: '',
     country: '',
     route: '',
+    zone: '',
     photos: {},
     createdAt: now,
     updatedAt: now,
@@ -156,10 +158,31 @@ export function newPlant(category: Category): Plant {
   return p;
 }
 
+const zoneTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+/** Espera a que dejen de mover el pin antes de preguntar el nombre de la zona. */
+function scheduleZone(id: string) {
+  clearTimeout(zoneTimers.get(id));
+  zoneTimers.set(id, setTimeout(() => void fillZone(id), 1500));
+}
+
+export async function fillZone(id: string) {
+  const before = getPlant(id);
+  if (!before || !wantsZone(before)) return;
+  const { lat, lng } = before.location!;
+  const zone = await zoneName(lat, lng);
+  const now = getPlant(id);
+  if (zone && now && wantsZone(now) && now.location!.lat === lat && now.location!.lng === lng) await updatePlant(id, { zone });
+}
+
 export function updatePlant(id: string, patch: Partial<Plant>): Promise<void> {
   const old = getPlant(id);
   if (!old) return Promise.resolve();
   const next = { ...old, ...patch, updatedAt: new Date().toISOString() };
+  // Si la ubicación cambia, el nombre de la zona anterior deja de valer.
+  const moved = 'location' in patch && (next.location?.lat !== old.location?.lat || next.location?.lng !== old.location?.lng);
+  if (moved && !('zone' in patch)) next.zone = '';
+  if (moved || next.category !== old.category) scheduleZone(id);
   set({ plants: state.plants.map((p) => (p.id === id ? next : p)) });
   dirtyFichas.add(id);
   if (next.category !== old.category) void enqueue(() => fs.remove(fichaPath(old)));
@@ -184,7 +207,7 @@ export function isEmpty(p: Plant) {
     !Object.keys(p.photos).length &&
     !p.location &&
     !p.placement &&
-    ![p.commonName, p.scientificName, p.notes, p.potZone, p.placeName, p.trip, p.country, p.route].some((s) => s.trim())
+    ![p.commonName, p.scientificName, p.notes, p.potZone, p.placeName, p.trip, p.country, p.route, p.zone].some((s) => s.trim())
   );
 }
 

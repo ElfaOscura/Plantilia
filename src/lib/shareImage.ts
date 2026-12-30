@@ -13,7 +13,7 @@ const GOLD = '#f0c75e';
 const GREEN = '15, 44, 34';
 const FONT = '"Baloo 2", system-ui, sans-serif';
 
-/** Datos visibles en la imagen. "Mi jardín" nunca incluye coordenadas. */
+/** Datos visibles en la imagen. Nunca incluye coordenadas. */
 export function shareRows(p: Plant): [LucideIcon, string][] {
   const rows: [LucideIcon, string][] = [[CATEGORY_ICONS[p.category], CATEGORIES.find((c) => c.id === p.category)!.label]];
   const add = (icon: LucideIcon, text?: string) => text?.trim() && rows.push([icon, text.trim()]);
@@ -27,7 +27,8 @@ export function shareRows(p: Plant): [LucideIcon, string][] {
       add(Globe, p.country);
       add(Route, p.route);
     }
-    if (p.location) add(LocateFixed, `${p.location.lat.toFixed(5)}, ${p.location.lng.toFixed(5)}`);
+    // Nombre de la zona, nunca las coordenadas.
+    if (p.zone.trim() !== p.placeName.trim() || p.category !== 'lugar') add(LocateFixed, p.zone);
   }
   add(CalendarDays, new Date(p.createdAt).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }));
   return rows;

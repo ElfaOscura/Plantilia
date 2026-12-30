@@ -2,7 +2,7 @@ import { Plant } from '../types';
 import * as fs from './fs';
 
 /** Puente propio en Cloudflare (ver bridge/GUIA.md). La clave de Pl@ntNet está allí, no en la app. */
-const BRIDGE_URL = 'https://plantilia-puente.elfadesigns.workers.dev/';
+export const BRIDGE_URL = 'https://plantilia-puente.elfadesigns.workers.dev/';
 const OK_KEY = 'plantilia.aiConsent';
 
 export interface Suggestion {

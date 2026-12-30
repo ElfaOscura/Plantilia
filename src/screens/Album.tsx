@@ -21,7 +21,7 @@ export default function Album(props: { category: Category; onCategory: (c: Categ
   const needle = q.trim().toLowerCase();
   const list = plants
     .filter((p) => p.category === props.category)
-    .filter((p) => !needle || [p.commonName, p.scientificName, p.placeName, p.trip, p.country, p.potZone].join(' ').toLowerCase().includes(needle))
+    .filter((p) => !needle || [p.commonName, p.scientificName, p.placeName, p.trip, p.country, p.potZone, p.zone].join(' ').toLowerCase().includes(needle))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
   return (

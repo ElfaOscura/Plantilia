@@ -104,7 +104,7 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
     setMsg('Nombre guardado en la ficha.');
   };
 
-  const field = (label: string, key: 'commonName' | 'scientificName' | 'potZone' | 'placeName' | 'trip' | 'country' | 'route', hint = '') => (
+  const field = (label: string, key: 'commonName' | 'scientificName' | 'potZone' | 'placeName' | 'trip' | 'country' | 'route' | 'zone', hint = '') => (
     <label>
       {label}
       <input value={plant[key]} placeholder={hint} onChange={(e) => set({ [key]: e.target.value })} />
@@ -205,6 +205,12 @@ export default function Detail({ id, onBack, onDone, onDeleted }: Props) {
             </p>
           ) : (
             <p className="hint">Sin ubicación guardada.</p>
+          )}
+          {plant.category !== 'mi-jardin' && (
+            <>
+              {field('Zona (se muestra al compartir)', 'zone', 'Ej. Chacao, Caracas')}
+              <small className="hint">Se completa sola con internet y puedes corregirla. Datos © colaboradores de OpenStreetMap.</small>
+            </>
           )}
           <div className="row">
             <button className="btn" disabled={!!busy} onClick={locate}>Usar mi ubicación</button>
