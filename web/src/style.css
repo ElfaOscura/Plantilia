@@ -63,6 +63,7 @@
 .pista:focus-visible { outline-offset: -3px; }
 .shot.shot-slide { width: auto; height: 22rem; max-width: 100%; border-width: 6px; border-radius: 1.6rem; }
 @media (min-width: 48rem) { .shot.shot-slide { height: 28rem; justify-self: end; } }
+.shot.shot-slide.shot-card { aspect-ratio: 3 / 4; border: 0; }
 .dot { display: flex; width: 1.75rem; height: 2.75rem; align-items: center; justify-content: center; }
 .dot::before { content: ''; width: .6rem; height: .6rem; border-radius: 99px; background: rgb(234 248 230 / .3); transition: width .25s, background-color .25s; }
 .dot[aria-current]::before { width: 1.4rem; background: var(--color-leaf); }

@@ -1,6 +1,6 @@
 // ─── Completa estos datos ────────────────────────────────────────────
-export const EMAIL = 'TU_CORREO@ejemplo.com';
-export const OWNER = 'Plantilia'; // nombre del responsable (páginas legales)
+export const EMAIL = 'elfadesigns@gmail.com';
+export const OWNER = 'Judith Valenzuela'; // nombre del responsable (páginas legales)
 
 // GitHub Actions rellena el repositorio solo. Cámbialo si publicas en otro sitio.
 export const REPO = import.meta.env.VITE_REPO || 'TU_USUARIO/TU_REPO';
@@ -9,7 +9,7 @@ export const REPO = import.meta.env.VITE_REPO || 'TU_USUARIO/TU_REPO';
 export const VIDEO = '';
 
 export const SHEET_CSV =
-  'https://docs.google.com/spreadsheets/d/1ua2MOCEKbzlhcn8Zl8xWSi95KyDmlli_UsuwwD15wcE/export?format=csv';
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vT4zTnZSZY2PrnmRv424Cs8HzYzvaHTp3QwwUgSUjXky9ncnyB37UiRmHKFEk0vUSuU0_MH2mqOVJAk/pub?gid=1911896151&single=true&output=csv';
 // ─────────────────────────────────────────────────────────────────────
 
-export const APK_URL = `https://github.com/${REPO}/releases/latest/download/Plantilia.apk`;
+export const APK_URL = `https://github.com/ElfaOscura/Plantilia/releases/download/v1.0.1/plantilia-v1-0-1.apk`;
