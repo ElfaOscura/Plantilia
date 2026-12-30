@@ -7,6 +7,7 @@
   <title>Plantilia: álbum y mapa de tus plantas | App para Android</title>
   <meta name="description" content="Dale nombre a tus plantas, ordénalas en un álbum, márcalas en el mapa y consulta la luna para cuidarlas. App gratis para Android, sin publicidad.">
   <link rel="canonical" href="https://elfaoscura.github.io/Plantilia/">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Plantilia">
   <meta property="og:locale" content="es_VE">
@@ -18,8 +19,17 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Plantilia, álbum y mapa de tus plantas">
+
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Plantilia", "url": "https://elfaoscura.github.io/Plantilia/", "description": "Dale nombre a tus plantas, ordénalas en un álbum, márcalas en el mapa y consulta la luna para cuidarlas. App gratis para Android, sin publicidad.", "image": "https://elfaoscura.github.io/Plantilia/image-og.webp", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "inLanguage": "es", "downloadUrl": "https://github.com/ElfaOscura/Plantilia/releases/download/v1.0.1/plantilia-v1-0-1.apk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <meta name="twitter:title" content="Plantilia: álbum y mapa de tus plantas | App para Android">
+  <meta name="twitter:description" content="Dale nombre a tus plantas, ordénalas en un álbum, márcalas en el mapa y consulta la luna para cuidarlas. App gratis para Android, sin publicidad.">
+  <meta name="twitter:image" content="https://elfaoscura.github.io/Plantilia/image-og.webp">
+
+  <meta name="google-site-verification" content="Qzo9Qkh4ihOpOCu4izfd045yHiruAs3wsO-kKoqEkpU">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Plantilia","url":"https://elfaoscura.github.io/Plantilia/","description":"Dale nombre a tus plantas, ordénalas en un álbum, márcalas en el mapa y consulta la luna para cuidarlas. App gratis para Android, sin publicidad.","image":"https://elfaoscura.github.io/Plantilia/image-og.webp","operatingSystem":"Android","applicationCategory":"LifestyleApplication","inLanguage":"es","downloadUrl":"https://github.com/ElfaOscura/Plantilia/releases/download/v1.0.1/plantilia-v1-0-1.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N3ZTZC2W"></script>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -188,6 +198,35 @@
   </div>
 </footer>
 <button id="totop" type="button" class="glass flex size-12 items-center justify-center rounded-full text-leaf" aria-label="Volver arriba"><i data-lucide="arrow-up"></i></button>
+<dialog id="modal-cookies" class="modal modal-cookies" aria-labelledby="t-cookies" aria-modal="true">
+  <div class="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-4">
+    <div>
+      <h2 id="t-cookies" class="text-2xl text-leaf">Cookies y analítica</h2>
+      <p class="mt-1 text-sm text-mist">Usamos Google Tag Manager y Google Analytics para medir visitas de forma agregada.</p>
+    </div>
+    <button id="cookies-cerrar" type="button" class="glass flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:border-leaf/50" aria-label="Cerrar">
+      <i data-lucide="x" class="size-5"></i>
+    </button>
+  </div>
+
+  <div class="space-y-3 px-6 py-5 text-sm text-mist">
+    <p>La app Plantilia no usa cuentas, publicidad ni rastreadores. En este sitio web, las cookies de medición nos ayudan a saber qué secciones y descargas funcionan mejor.</p>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li><strong class="text-ink">Esenciales:</strong> guardan tu preferencia de consentimiento en este navegador.</li>
+      <li><strong class="text-ink">Analítica (GA4 / GTM):</strong> registran métricas agregadas y datos técnicos de conexión.</li>
+    </ul>
+    <p>Puedes consultar los detalles en la <a class="text-leaf underline" href="./privacidad.html#cookies">Política de privacidad y cookies</a>.</p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-end gap-3 border-t border-white/10 bg-moss/40 px-6 py-4">
+    <button id="cookies-rechazar" type="button" class="glass rounded-full px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-leaf/50">
+      Solo esenciales
+    </button>
+    <button id="cookies-aceptar" type="button" class="btn min-h-11 px-6 text-base">
+      Aceptar analítica
+    </button>
+  </div>
+</dialog>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

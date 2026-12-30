@@ -104,3 +104,45 @@ details[open] summary svg { transform: rotate(180deg); }
 }
 
 #testimonios:empty { display: none; } /* sin hueco mientras no haya testimonios */
+
+/* Modal de cookies (glassmorphism + bloqueo del fondo) */
+.modal-cookies {
+  width: min(34rem, calc(100% - 1.5rem));
+  height: auto;
+  max-height: calc(100dvh - 1.5rem);
+  background: rgb(14 42 34 / .78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 24px 70px -15px rgb(0 0 0 / .65), inset 0 1px 0 rgb(234 248 230 / .16);
+}
+
+.modal-cookies::backdrop {
+  background: rgb(10 22 40 / .58);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+dialog.modal.modal-cookies {
+  width: min(34rem, calc(100% - 1.5rem));
+  height: fit-content;
+  max-height: calc(100dvh - 1.5rem);
+  background: rgb(14 42 34 / .52);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 24px 70px -15px rgb(0 0 0 / .65), inset 0 1px 0 rgb(234 248 230 / .16);
+}
+
+dialog.modal.modal-cookies::backdrop {
+  background: rgb(10 22 40 / .38);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+/* Difumina suavemente el contenido detrás mientras el modal está abierto */
+html:has(#modal-cookies[open]) main,
+html:has(#modal-cookies[open]) footer,
+html:has(#modal-cookies[open]) #totop {
+  filter: blur(6px) brightness(.72);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: filter .25s ease;
+}
